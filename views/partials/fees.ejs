@@ -5,8 +5,8 @@
       <p class="fees__k">Know before you load</p>
       <h3 class="fees__h">Extra fees</h3>
       <ul class="fees__list">
-        <li><span>Over the included weight</span><b>$65 <small>per 500 lbs</small></b></li>
-        <% extras.forEach(e => { %><li><span><%= e.item %></span><b><%= e.fee.replace(' each', '') %> <small>each</small></b></li><% }) %>
+        <li><span>Over the included weight</span><b>$65</b><small>per 500 lbs</small></li>
+        <% extras.forEach(e => { %><li><span><%= e.item %></span><b><%= e.fee.replace(' each', '') %></b><small>each</small></li><% }) %>
       </ul>
       <p class="fees__fine">That's the full list. No hidden fees.</p>
     </div>
