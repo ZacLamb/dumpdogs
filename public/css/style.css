@@ -469,3 +469,29 @@ p { margin: 0 0 1em; }
   .mbar__book { background: var(--red); border-right: 0 !important; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Extra fees panel, shown under every set of size cards */
+.fees { margin-top: 28px; background: #fff; color: var(--txt); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--red); }
+.fees__bar { height: 14px; background: repeating-linear-gradient(-45deg, var(--hazard) 0 14px, var(--ink) 14px 28px); }
+.fees__in { display: grid; grid-template-columns: 1.6fr 1fr; }
+.fees__main { padding: 26px 30px 24px; }
+.fees__k { margin: 0; font: 700 .85rem/1 var(--f-cond); letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+.fees__h { margin: 6px 0 14px; font: 400 clamp(2rem, 4vw, 2.6rem)/1 var(--f-display); text-transform: uppercase; color: var(--ink); }
+.fees__list { list-style: none; margin: 0; padding: 0; }
+.fees__list li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 2px dashed rgba(0,0,0,.14); font-size: 1.08rem; font-weight: 600; }
+.fees__list li:last-child { border-bottom: 0; }
+.fees__list b { flex: none; font: 400 1.7rem/1 var(--f-display); color: var(--red); white-space: nowrap; }
+.fees__list small { font: 600 .9rem var(--f-body); color: var(--mute); }
+.fees__fine { margin: 12px 0 0; color: var(--mute); font-size: .95rem; }
+.fees__no { background: var(--ink); color: #e9e4d8; padding: 26px 26px 28px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.fees__noh { margin: 0; font: 400 1.5rem/1.1 var(--f-display); text-transform: uppercase; color: #fff; }
+.fees__noh span { color: var(--red-hi); margin-right: 6px; }
+.fees__no p { margin: 0; }
+.fees__btn { align-self: flex-start; margin-top: 6px; }
+@media (max-width: 760px) {
+  .fees { box-shadow: 5px 5px 0 var(--red); }
+  .fees__in { grid-template-columns: 1fr; }
+  .fees__main { padding: 22px 18px; }
+  .fees__list li { font-size: 1rem; }
+  .fees__list b { font-size: 1.45rem; }
+}

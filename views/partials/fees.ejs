@@ -1,0 +1,19 @@
+<div class="fees" id="extras">
+  <div class="fees__bar" aria-hidden="true"></div>
+  <div class="fees__in">
+    <div class="fees__main">
+      <p class="fees__k">Know before you load</p>
+      <h3 class="fees__h">Extra fees</h3>
+      <ul class="fees__list">
+        <li><span>Over the included weight</span><b>$65 <small>per 500 lbs</small></b></li>
+        <% extras.forEach(e => { %><li><span><%= e.item %></span><b><%= e.fee.replace(' each', '') %> <small>each</small></b></li><% }) %>
+      </ul>
+      <p class="fees__fine">That's the full list. No hidden fees.</p>
+    </div>
+    <div class="fees__no">
+      <p class="fees__noh"><span aria-hidden="true">&#10005;</span> Can't go in the dumpster</p>
+      <p>Liquid paint, chemicals, solvents, oil, asbestos, batteries, medical waste.</p>
+      <a class="btn btn--red fees__btn" href="sms:<%= business.phoneHref %>">Not sure? Text us</a>
+    </div>
+  </div>
+</div>

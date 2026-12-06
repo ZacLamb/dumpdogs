@@ -26,15 +26,6 @@
   </div>
 </section>
 
-<section class="sec sec--dark" id="extras">
-  <div class="wrap">
-    <div class="sec__head"><p class="kicker"><span class="kicker__bar"></span>Extras</p><h2 class="h2">Special items, <span class="red">no problem.</span></h2><p class="sec__sub">These need special handling at the transfer station, so they carry a small per-item fee.</p></div>
-    <div class="extras">
-      <% extras.forEach(e => { %><div class="extra"><b><%= e.fee %></b><span><%= e.item %></span></div><% }) %>
-    </div>
-    <p class="extras__note">Hazardous materials (liquid paint, chemicals, solvents, oil, asbestos, batteries, medical waste) can't go in. Not sure about something? <a href="sms:<%= business.phoneHref %>">Text us</a> before you toss it.</p>
-  </div>
-</section>
 
 <section class="sec">
   <div class="wrap split split--form">
