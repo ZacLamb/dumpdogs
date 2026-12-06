@@ -2,7 +2,7 @@ const express = require('express');
 const path = require('path');
 const compression = require('compression');
 const site = require('./data/site');
-const { sendLeadEmail } = require('./lib/mailer');
+const { sendLeadEmail, build: buildLeadEmail } = require('./lib/mailer');
 const analytics = require('./lib/analytics');
 
 const app = express();
@@ -129,6 +129,36 @@ app.get('/contact', (req, res) =>
   })
 );
 
+// Send a lead to the GHL webhook. GHL sometimes rejects or drops a request, so check the
+// response, retry, and if it still fails send a backup email through the alert webhook.
+async function deliverLead(lead) {
+  const waits = [0, 3000, 10000, 30000];
+  let last = '';
+  for (let i = 0; i < waits.length; i++) {
+    if (waits[i]) await new Promise((r) => setTimeout(r, waits[i]));
+    try {
+      const r = await fetch(process.env.LEAD_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(lead),
+        signal: AbortSignal.timeout(15000),
+      });
+      const body = (await r.text().catch(() => '')).slice(0, 300);
+      if (r.ok) { console.log('[lead] sent to GHL, attempt ' + (i + 1) + ', HTTP ' + r.status); return true; }
+      last = 'HTTP ' + r.status + ' ' + body;
+    } catch (e) {
+      last = e.message;
+    }
+    console.error('[lead] GHL webhook attempt ' + (i + 1) + ' failed: ' + last);
+  }
+  console.error('[lead] NOT DELIVERED to GHL after ' + waits.length + ' attempts: ' + last);
+  const m = buildLeadEmail(lead);
+  const ok = await analytics.sendAlert({ type: 'lead_backup', subject: m.subject + ' (backup alert)', body: m.text, body_html: m.html,
+    lead_name: [lead.first_name, lead.last_name].filter(Boolean).join(' '), lead_phone: lead.phone, lead_email: lead.email, pages: lead.page });
+  console.log('[lead] backup alert ' + (ok ? 'sent' : 'FAILED too'));
+  return false;
+}
+
 // Lead form -> forwards to a CRM webhook (e.g. a GHL inbound webhook) if LEAD_WEBHOOK_URL is set
 app.post('/api/lead', async (req, res) => {
   const b = req.body || {};
@@ -162,15 +192,7 @@ app.post('/api/lead', async (req, res) => {
       .then((via) => via && console.log('[lead] emailed via', via))
       .catch((e) => console.error('[lead] email failed', e.message)),
   ];
-  if (process.env.LEAD_WEBHOOK_URL) {
-    tasks.push(
-      fetch(process.env.LEAD_WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(lead),
-      }).catch((e) => console.error('[lead] webhook failed', e.message))
-    );
-  }
+  if (process.env.LEAD_WEBHOOK_URL) deliverLead(lead).catch((e) => console.error('[lead] deliver crashed', e.message)); // runs in the background so the visitor isn't kept waiting
   await Promise.all(tasks);
   if (wantsJson) return res.json({ ok: true });
   res.redirect('/contact?sent=1');
