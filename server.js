@@ -13,6 +13,8 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.set('trust proxy', true);
 app.use(compression());
+// Changes on every deploy so browsers fetch fresh CSS/JS instead of a cached copy.
+const ASSET_V = (process.env.RAILWAY_DEPLOYMENT_ID || String(Date.now())).slice(0, 8);
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '7d' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
@@ -20,6 +22,7 @@ app.use(express.json());
 // Shared locals for every view
 app.use((req, res, next) => {
   Object.assign(res.locals, site, {
+    assetV: ASSET_V,
     path: req.path,
     canonical: BASE + (req.path === '/' ? '' : req.path.replace(/\/$/, '')),
     year: new Date().getFullYear(),
