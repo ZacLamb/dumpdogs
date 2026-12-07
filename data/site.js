@@ -69,7 +69,7 @@ const sizes = [
 const overage = '$65 per 500 lbs over the included weight';
 
 const extras = [
-  { item: 'Mattress / box spring', fee: '$50 each' },
+  { item: 'Mattress / box spring', fee: '$80 each' },
   { item: 'Tires', fee: '$35 each' },
   { item: 'Propane tanks, AC units, refrigerators, dehumidifiers, TVs, monitors', fee: '$25 each' },
 ];
@@ -225,7 +225,7 @@ const faqs = [
   ['How long can I keep the dumpster?', 'Every rental includes 7 days. Need it longer? Just ask — we are flexible.'],
   ['How much weight is included?', 'The 10 yard includes 1 ton (2,000 lbs). The 15 yard includes 1.5 tons (3,000 lbs). Anything over is $65 per 500 lbs.'],
   ['Which size do I need?', 'A 10 yard holds about 4 pickup truck loads — great for garages, basements and small remodels. A 15 yard holds about 6 pickup loads — better for renovations, roofing and estate cleanouts. Not sure? Send us a photo and we will tell you.'],
-  ['Can I throw away mattresses, tires or appliances?', 'Yes, for a small per-item fee: mattresses/box springs $50 each, tires $35 each, and propane tanks, AC units, refrigerators, dehumidifiers, TVs and monitors $25 each.'],
+  ['Can I throw away mattresses, tires or appliances?', 'Yes, for a small per-item fee: mattresses/box springs $80 each, tires $35 each, and propane tanks, AC units, refrigerators, dehumidifiers, TVs and monitors $25 each.'],
   ['What can’t go in the dumpster?', 'Hazardous materials — liquid paint, chemicals, solvents, oil, asbestos, batteries and medical waste — can’t go in. If you are unsure about something, call or text before you toss it.'],
   ['Do you have a military discount?', 'Yes. We are veteran owned and offer Veteran & Active Military discounts. Mention it when you book. Thank you for your service.'],
   ['Are there hidden fees?', 'No. Fair, transparent pricing with no hidden fees. Every rental includes 7 days and the included weight; extras only apply for overweight loads or the specific items listed on our price sheet.'],
